@@ -1,24 +1,51 @@
-# CSV Sales Analyzer
+# Sales Report Automation
 
-A Python command-line application that automates the process of merging multiple sales CSV files into a single report.
+> Automate weekly sales reporting by merging multiple CSV files into a single clean report.
 
-The application combines all CSV files in a specified folder, removes duplicate invoices, generates useful sales statistics, and exports a clean report.
+## Overview
+
+Many businesses receive sales data as multiple CSV exports generated throughout the week. Combining these reports manually is repetitive, time-consuming, and prone to errors such as duplicate invoices.
+
+**Sales Report Automation** streamlines this workflow by automatically merging all sales CSV files within a folder, removing duplicate invoices, generating key sales statistics, and exporting a consolidated report ready for further analysis.
+
+---
+
+## Workflow
+
+```text
+Multiple CSV Files
+        │
+        ▼
+Read All CSV Files
+        │
+        ▼
+Merge Into One Dataset
+        │
+        ▼
+Remove Duplicate Invoices
+        │
+        ▼
+Generate Sales Statistics
+        │
+        ▼
+Export Clean Report
+```
 
 ---
 
 ## Features
 
-- Merge all CSV files from a folder
-- Remove duplicate invoices using the **Invoice No** column
-- Calculate total revenue
-- Find the best-selling product based on quantity sold
-- Count the number of duplicate invoices removed
-- Generate a clean `weekly_report.csv`
-- Simple command-line interface
+- Merge multiple sales CSV files automatically
+- Detect and remove duplicate invoices
+- Calculate total sales revenue
+- Identify the best-selling product
+- Generate a weekly sales summary
+- Export a clean consolidated CSV report
+- Preserve all original columns in the output
 
 ---
 
-## Technologies Used
+## Technologies
 
 - Python 3
 - Pandas
@@ -28,8 +55,8 @@ The application combines all CSV files in a specified folder, removes duplicate 
 
 ## Project Structure
 
-```
-csv-sales-analyzer/
+```text
+sales-report-automation/
 │
 ├── main.py
 ├── requirements.txt
@@ -38,7 +65,7 @@ csv-sales-analyzer/
 │   ├── sales_week_part_1.csv
 │   ├── sales_week_part_2.csv
 │   └── ...
-└── weekly_report.csv
+└── Weekly_report.csv
 ```
 
 ---
@@ -48,10 +75,16 @@ csv-sales-analyzer/
 Clone the repository.
 
 ```bash
-git clone https://github.com/<your-username>/csv-sales-analyzer.git
+git clone https://github.com/<your-username>/sales-report-automation.git
 ```
 
-Install the required package.
+Move into the project directory.
+
+```bash
+cd sales-report-automation
+```
+
+Install dependencies.
 
 ```bash
 pip install -r requirements.txt
@@ -67,14 +100,23 @@ Run the application.
 python main.py
 ```
 
-Enter the folder containing the CSV files when prompted.
+When prompted, enter the folder containing your sales CSV files.
 
 Example:
 
 ```text
 Enter the path of the folder:
+
 C:\Users\Diwash\Downloads\Sales
 ```
+
+The application automatically:
+
+- Reads every CSV file
+- Merges the datasets
+- Removes duplicate invoices
+- Calculates sales statistics
+- Generates a consolidated report
 
 ---
 
@@ -83,53 +125,69 @@ C:\Users\Diwash\Downloads\Sales
 ```text
 Weekly Summary
 ----------------------
-Files Processed: 5
-Invoices: 48
-Revenue: $5120
-Best Product: Mouse
-Removed Duplicates: 2
-```
 
-A new file named **weekly_report.csv** will be created inside the selected folder.
+Files Processed      : 5
+Invoices             : 48
+Revenue              : $5120
+Best Selling Product : Mouse
+Removed Duplicates   : 2
+
+Report exported successfully.
+
+Output:
+Weekly_report.csv
+```
 
 ---
 
 ## Input Requirements
 
-Each CSV file should contain the following columns:
+Each CSV file should contain the following columns.
 
-- Invoice No
-- Product
-- Quantity
-- Price
+| Column | Description |
+|---------|-------------|
+| Invoice No | Invoice identifier |
+| Product | Product name |
+| Quantity | Quantity sold |
+| Price | Unit price |
 
-Additional columns are preserved in the final report.
+Additional columns are preserved in the exported report.
+
+---
+
+## Design Decisions
+
+- Duplicate invoices are identified using the **Invoice No** column.
+- All CSV files are merged before analysis begins.
+- Sales revenue is calculated after duplicate removal to prevent inflated totals.
+- The exported report preserves all original data while removing redundant records.
+
+---
+
+## Current Limitations
+
+- Supports CSV files only
+- Assumes consistent column names across all files
+- Does not currently validate missing or malformed columns
+- Console-based interface only
 
 ---
 
 ## Future Improvements
 
-- Better exception handling
+- Excel (.xlsx) support
 - Input validation
-- Support for Excel (.xlsx) files
+- Improved exception handling
+- Command-line arguments (`argparse`)
+- JSON summary export
 - Logging
-- Interactive CLI with progress indicators
 - Unit tests
 
 ---
 
-## What I Learned
+## Sample Dataset
 
-This project helped me practice:
-
-- Reading multiple CSV files
-- Working with `pathlib`
-- Data manipulation with Pandas
-- `pd.concat()`
-- `drop_duplicates()`
-- `groupby()`
-- Basic data analysis
-- Designing a complete CLI workflow
+The repository includes sample CSV files inside the **sample_data** directory, allowing the project to be tested immediately without creating custom datasets.
 
 ---
 
